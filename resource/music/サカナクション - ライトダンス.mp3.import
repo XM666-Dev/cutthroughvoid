@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dougfnnix5skm"
+path="res://.godot/imported/サカナクション - ライトダンス.mp3-5371c5a8d15dcfb6d1a02da67e4d2702.mp3str"
+
+[deps]
+
+source_file="res://resource/music/サカナクション - ライトダンス.mp3"
+dest_files=["res://.godot/imported/サカナクション - ライトダンス.mp3-5371c5a8d15dcfb6d1a02da67e4d2702.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

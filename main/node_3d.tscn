@@ -1,0 +1,75 @@
+[gd_scene load_steps=9 format=3 uid="uid://jonb8o7yf0yp"]
+
+[ext_resource type="Script" uid="uid://ctdblktb16gyg" path="res://main/node_3d.gd" id="1_lffra"]
+[ext_resource type="AudioStream" uid="uid://dougfnnix5skm" path="res://resource/music/サカナクション - ライトダンス.mp3" id="2_0wv56"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xhixa"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_oecfj"]
+sky_material = SubResource("ProceduralSkyMaterial_xhixa")
+
+[sub_resource type="Environment" id="Environment_62c43"]
+background_mode = 2
+sky = SubResource("Sky_oecfj")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_kidur"]
+size = Vector3(1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_o17cp"]
+_data = [Vector2(0, 0), 0.0, 1.0, 0, 1, Vector2(1, 1), 1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_xlcdo"]
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_lffra")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_62c43")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D"]
+target_position = Vector3(0, 0, -2)
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_0wv56")
+autoplay = true
+parameters/looping = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+mesh = SubResource("BoxMesh_kidur")
+
+[node name="Label3D" type="Label3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+pixel_size = 0.0025
+text = "菓子工坊开业啦！"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Line2D" type="Line2D" parent="CanvasLayer"]
+width_curve = SubResource("Curve_o17cp")
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_xlcdo")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

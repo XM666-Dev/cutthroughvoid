@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxvbmlnkiki6b"]
+
+[ext_resource type="Script" uid="uid://butusyswyrj3k" path="res://scene/fruit/rigid_body_3d.gd" id="1_3t0bt"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ur7uh"]
+viewport_path = NodePath("Sprite3D/SubViewport")
+
+[node name="RigidBody3D" type="RigidBody3D"]
+gravity_scale = 0.5
+script = ExtResource("1_3t0bt")
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="."]
+depth = 0.0
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+pixel_size = 0.001
+texture = SubResource("ViewportTexture_ur7uh")
+
+[node name="SubViewport" type="SubViewport" parent="Sprite3D"]
+transparent_bg = true
+
+[node name="Polygon2D" type="Polygon2D" parent="Sprite3D/SubViewport"]

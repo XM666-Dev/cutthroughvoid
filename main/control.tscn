@@ -1,0 +1,75 @@
+[gd_scene load_steps=8 format=3 uid="uid://oyqiwh3u0cpr"]
+
+[ext_resource type="Script" uid="uid://d4lwe12r6ei5x" path="res://main/control.gd" id="1_kndu8"]
+[ext_resource type="Texture2D" uid="uid://bw75h0cvhq00s" path="res://resource/ui/菓子工房.webp" id="1_q0lsm"]
+[ext_resource type="Theme" uid="uid://y783p17qus77" path="res://resource/theme/main.tres" id="3_mwu72"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fhxff"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_iir4p"]
+sky_material = SubResource("ProceduralSkyMaterial_fhxff")
+
+[sub_resource type="Environment" id="Environment_dxpwn"]
+background_mode = 2
+sky = SubResource("Sky_iir4p")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_xbcav"]
+viewport_path = NodePath("Sprite3D/SubViewport")
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_kndu8")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_dxpwn")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
+texture = SubResource("ViewportTexture_xbcav")
+
+[node name="SubViewport" type="SubViewport" parent="Sprite3D"]
+transparent_bg = true
+size = Vector2i(192, 108)
+
+[node name="TextureRect" type="TextureRect" parent="Sprite3D/SubViewport"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_q0lsm")
+expand_mode = 1
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+offset = Vector2(0, 20)
+alpha_cut = 1
+modulate = Color(0.173372, 0.622482, 0.576272, 1)
+outline_modulate = Color(0.497048, 0.753301, 0.904258, 1)
+text = "切水果3D"
+
+[node name="Button" type="Button" parent="."]
+modulate = Color(1, 0.415334, 0.552761, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = 125.0
+offset_right = 20.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_mwu72")
+text = "登入"
+flat = true
